@@ -1,6 +1,6 @@
 ## First Dynamo program
 
-All Dynamo components are accessed from a single header under the namespace `Dynamo`. The `main()` function acts merely as an entry point for the application as the state changes happen in individual `Scenes`. These scenes are held in a stack and managed by `Dynamo::Engine`.
+All Dynamo components are accessed from a single header under the namespace `Dynamo`. The `main()` function acts merely as an entry point for the application as the state changes happen in individual `Scenes`. These scenes are updated in a finite state machine managed by `Dynamo::Engine`.
 
 ```cpp
 #include <Dynamo.h>
@@ -40,7 +40,7 @@ public:
 };
 ```
 
-This class will be the first scene. There are four virtual methods that need to be implemented. `on_entry()` is called when the scene is pushed into the stack; allocate all resources here. `on_exit()` is when the scene is popped from the stack; deallocate all resources here. `update()` is for handling all internal state changes such as input handling and game logic. It takes a delta time parameter to account for framerates. `draw()` is simply where rendering occurs.
+This class will be the first scene. There are four virtual methods that need to be implemented. Initialize and allocate all resources in `on_entry()`. Deallocate all resources inside `on_exit()`. All internal state changes such as input handling and game logic should be handled in `update()` . It takes a delta time parameter to account for variable framerates. Rendering occurs in `draw()`.
 
 Note that it is not required to separate logic and rendering between the `update()` and `draw()`, but it is highly encouraged for modularity.
 
