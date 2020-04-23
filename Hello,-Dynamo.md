@@ -68,7 +68,7 @@ int main(int argc, char **argv) {
     bool fullscreen = false;
 
     Dynamo::Engine engine("Hello, world!", fullscreen, width, height);
-    engine.push_scene<MyScene>(); // Push the new scene into the stack
+    engine.push_scene<MyScene>(); // Initial scene
     engine.start();
 
     while(engine.is_running()) {
