@@ -1,4 +1,4 @@
-![Dynamo-Engine](https://raw.githubusercontent.com/SirBob01/Dynamo-Engine/master/media/logo.png =500x)
+<img src="https://raw.githubusercontent.com/SirBob01/Dynamo-Engine/master/media/logo.png" alt="Dynamo Engine" width="500"/>
 
 ## What is Dynamo?
 
