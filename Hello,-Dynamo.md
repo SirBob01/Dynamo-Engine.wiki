@@ -21,6 +21,8 @@ int main(int argc, char **argv) {
 
 This program should initialize a window and immediately terminate. This is because there are no scenes to update. In order for the program to persist, a new `Scene` needs to be created.
 
+If the program does not compile, make sure that all dependencies have been installed. Refer to the Home page and README for this list.
+
 ## Creating a new Scene
 
 ```cpp
@@ -75,3 +77,5 @@ int main(int argc, char **argv) {
     return 0;
 }
 ```
+
+Congratulations! You have created your first Dynamo application. Refer to this wiki for documentation on all other aspects of the engine.
