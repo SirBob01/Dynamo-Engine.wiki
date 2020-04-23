@@ -18,3 +18,5 @@ int main(int argc, char **argv) {
     return 0;
 }
 ```
+
+This program should initialize a window and immediately terminate. This is because there are no scenes to update. In order for the program to persist, a new `Scene` needs to be created.
