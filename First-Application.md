@@ -4,4 +4,17 @@ All Dynamo components are accessed from a single header under the namespace `Dyn
 
 ```cpp
 #include <Dynamo.h>
+
+int main(int argc, char **argv) {
+    int width = 640, height = 480;
+    bool fullscreen = false;
+
+    Dynamo::Engine engine("Hello, world!", fullscreen, width, height);
+    engine.start();
+
+    while(engine.is_running()) {
+        engine.run()
+    }
+    return 0;
+}
 ```
