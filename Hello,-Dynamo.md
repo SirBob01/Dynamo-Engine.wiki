@@ -13,7 +13,7 @@ int main(int argc, char **argv) {
     engine.start();
 
     while(engine.is_running()) {
-        engine.run()
+        engine.run();
     }
     return 0;
 }
