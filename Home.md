@@ -2,4 +2,5 @@
 
 ## What is Dynamo?
 
-Dynamo is a 2D game engine for C++. It is powered by SDL2 and its extension libraries SDL-image, SDL-TTF, and SDL-Net to abstract away low-level function calls. Aside from games, it can be used as a general multimedia application framework.
+Dynamo is a 2D game engine for C++. It is powered by SDL2 and its extension libraries SDL-image, SDL-TTF, and SDL-Net. The core modules of the engine implement abstracted systems to work with resources like textures and audio. Aside from games, it can be used as a general multimedia application framework.
+
