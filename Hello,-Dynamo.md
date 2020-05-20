@@ -1,17 +1,17 @@
 ## First Dynamo program
 
-All Dynamo components are accessed from a single header under the namespace `Dynamo`. The `main()` function acts merely as an entry point for the application as the state changes happen in individual `Scenes`. These scenes are updated in a finite state machine managed by `Dynamo::Engine`.
+All Dynamo components can be accessed from a single header under the namespace `Dynamo`. The `main()` function acts merely as an entry point for the application as the state changes happen in an individual `Scene`. These scenes are updated and managed internally by `Dynamo::Engine`.
 
 ```cpp
 #include <Dynamo.h>
 
 int main(int argc, char **argv) {
+    // Initial window size and logical dimensions
     int width = 640, height = 480;
-    bool fullscreen = false;
 
-    Dynamo::Engine engine("Hello, world!", fullscreen, width, height);
-    engine.start();
+    Dynamo::Engine engine("Hello, world!", width, height);
 
+    // Game loop
     while(engine.is_running()) {
         engine.run();
     }
@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
 }
 ```
 
-This program should initialize a window and immediately terminate. This is because there are no scenes to update. In order for the program to persist, a new `Scene` needs to be created.
+This program should initialize a blank window and immediately terminate. This is because there are no scenes to update. In order for the program to persist, a new `Scene` must be created.
 
 If the program does not compile, make sure that all dependencies have been installed. Refer to the Home page and README for this list.
 
@@ -28,31 +28,41 @@ If the program does not compile, make sure that all dependencies have been insta
 ```cpp
 class MyScene : public Dynamo::Scene {
 public:
-    MyScene(Dynamo::Core modules) : Dynamo::Scene(modules) {};
+    void load(Dynamo::Core &core) override;
     
-    void on_entry() override;
+    void unload(Dynamo::Core &core) override;
     
-    void on_exit() override;
-    
-    void update(unsigned dt) override;
+    void update(Dynamo::Core &core) override;
 
-    void draw() override;
+    void draw(Dynamo::Renderer &renderer) override;
 };
 ```
 
-This class will be the first scene. There are four virtual methods that need to be implemented. Initialize and allocate all resources in `on_entry()`. Deallocate all resources inside `on_exit()`. All internal state changes such as input handling and game logic should be handled in `update()` . It takes a delta time parameter to account for variable framerates. Rendering occurs in `draw()`.
+This class will be the first scene. It is recommended to forward declare scenes to prevent circular dependencies in transitioning between them. There are four virtual methods that can be implemented:
 
-Note that it is not required to separate logic and rendering between the `update()` and `draw()`, but it is highly encouraged for modularity.
+- `load()` is called on scene entry and is responsible for resource allocation. 
+- `unload()` is called on scene termination; deallocate resources here.
+- `update()` handles all internal state changes such as input handling and game logic.
+- `draw()` renders all drawable objects to the display.
+
+Notice that `draw()` only takes a single `Dynamo::Renderer`. It does not have access to the other core modules. Similarly, `update()`, `load()`, and `unload()` do not have access to `Dynamo::Renderer`. 
+
+This is because Dynamo enforces a strict single-responsibility principle by separating updating and rendering. Hence, any shared state should be initialized in `load()`, calculated in `update()`, then stored within the `Scene` object itself so it can be accessed by `draw()`.
+
+## Doing stuff in a Scene
+
+Let's make this first application simply fill the display with a color.
 
 ```cpp
-void MyScene::on_entry() {}
+void MyScene::load(Dynamo::Core &core) {}
 
-void MyScene::on_exit() {}
+void MyScene::unload(Dynamo::Core &core) {}
 
-void MyScene::update(unsigned dt) {}
+void MyScene::update(Dynamo::Core &core) {}
 
-void MyScene::draw() {
-    display_->set_fill({255, 255, 255});
+void MyScene::draw(Dynamo::Renderer &renderer) {
+    Dynamo::Color white = {255, 255, 255};
+    renderer.set_fill(white);
 }
 ```
 
@@ -64,13 +74,13 @@ Finally, this scene needs to be pushed as the starting point of the application.
 
 ```cpp
 int main(int argc, char **argv) {
+    // Initial window size and logical dimensions
     int width = 640, height = 480;
-    bool fullscreen = false;
 
-    Dynamo::Engine engine("Hello, world!", fullscreen, width, height);
-    engine.push_scene<MyScene>(); // Initial scene
-    engine.start();
+    Dynamo::Engine engine("Hello, world!", width, height);
+    engine.push_scene<MyScene>(); // Load the initial scene
 
+    // Game loop
     while(engine.is_running()) {
         engine.run();
     }
@@ -78,4 +88,4 @@ int main(int argc, char **argv) {
 }
 ```
 
-Congratulations! You have created your first Dynamo application. Refer to this wiki for documentation on all other aspects of the engine.
+Congratulations! You have created your first Dynamo application. The full source code from this tutorial can be found in `initialize.cpp` in the `demos` folder. Refer to this wiki for documentation on all other aspects of the engine.
